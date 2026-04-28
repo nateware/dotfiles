@@ -88,14 +88,16 @@ export PS1='[%F{blue}%n%f:%F{yellow}%1~%f]$ '
 add_path $HOME/Library/Python/3.9/bin
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
-# The next line updates PATH for the Google Cloud SDK.
-if [ -f '/Users/nateware/google-cloud-sdk/path.zsh.inc' ]; then . '/Users/nateware/google-cloud-sdk/path.zsh.inc'; fi
-
-# The next line enables shell command completion for gcloud.
-if [ -f '/Users/nateware/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/nateware/google-cloud-sdk/completion.zsh.inc'; fi
-
 # For Nix
+#[ -f /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh ] && . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
 #eval "$(direnv hook zsh)"
+
+
+# VS Code
+add_path "/Applications/Visual Studio Code.app/Contents/Resources/app/bin"
+
+# Home brew
+[ -x /opt/homebrew/bin/brew ] && eval "$(/opt/homebrew/bin/brew shellenv)"
 
 # Autocomplete
 autoload -U +X bashcompinit && bashcompinit
