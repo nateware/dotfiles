@@ -38,9 +38,10 @@ eval $(/opt/homebrew/bin/brew shellenv)
 export NVM_DIR="$HOME/.nvm"
 _nvm_lazy_load() {
   unset -f nvm node npm
-  echo "Lazy loading nvm..."
+  echo "Lazy loading nvm...\c"
   [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
   [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+  echo "done."
   "$@"
 }
 
