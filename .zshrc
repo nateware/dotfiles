@@ -37,7 +37,7 @@ eval $(/opt/homebrew/bin/brew shellenv)
 # nvm lazy-loading trick - it is SO SLOW to load
 export NVM_DIR="$HOME/.nvm"
 _nvm_lazy_load() {
-  unset -f nvm node npm
+  unset -f nvm node npm npx
   echo "Lazy loading nvm...\c"
   [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
   [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
@@ -54,6 +54,9 @@ node() {
 npm() {
   _nvm_lazy_load npm "$@"
 }
+npx() {
+  _nvm_lazy_load npx "$@"
+}
 
 # Add kubectl plugins
 export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
@@ -63,7 +66,7 @@ export PATH="/opt/homebrew/share/google-cloud-sdk/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
 
 # Aliases
-alias ls='\ls --color'
+alias ls='\ls --color -h'
 alias ll='ls -al'
 alias wget='curl -LO'
 alias ldd='otool -L'
@@ -71,3 +74,7 @@ alias rsync='\rsync --exclude=.svn --exclude=.git --exclude=RCS'
 
 # Local stuff - load last so it can override other settings
 [ -f "$HOME/.zshrc_local" ] && . "$HOME/.zshrc_local"
+
+### MANAGED BY RANCHER DESKTOP START (DO NOT EDIT)
+export PATH="/Users/nate.wiger/.rd/bin:$PATH"
+### MANAGED BY RANCHER DESKTOP END (DO NOT EDIT)
