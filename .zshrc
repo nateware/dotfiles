@@ -35,28 +35,35 @@ export PS1='%F{cyan}%c%f $(git_prompt_info)%(!.#.$) '
 eval $(/opt/homebrew/bin/brew shellenv)
 
 # nvm lazy-loading trick - it is SO SLOW to load
-export NVM_DIR="$HOME/.nvm"
-_nvm_lazy_load() {
-  unset -f nvm node npm npx
-  echo "Lazy loading nvm...\c"
-  [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-  [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
-  echo "done."
-  "$@"
-}
+# set USE_NPM_STUBS=1 to enable
+# Otherwise we try to use fnm
+USE_NPM_STUBS=
+if [ "$USE_NPM_STUBS" ]; then
+  export NVM_DIR="$HOME/.nvm"
+  _nvm_lazy_load() {
+    unset -f nvm node npm npx
+    echo "Lazy loading nvm...\c"
+    [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+    [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+    echo "done."
+    "$@"
+  }
 
-nvm() {
-  _nvm_lazy_load nvm "$@"
-}
-node() {
-  _nvm_lazy_load node "$@"
-}
-npm() {
-  _nvm_lazy_load npm "$@"
-}
-npx() {
-  _nvm_lazy_load npx "$@"
-}
+  nvm() {
+    _nvm_lazy_load nvm "$@"
+  }
+  node() {
+    _nvm_lazy_load node "$@"
+  }
+  npm() {
+    _nvm_lazy_load npm "$@"
+  }
+  npx() {
+    _nvm_lazy_load npx "$@"
+  }
+elif [ -x /opt/homebrew/bin/fnm ]; then
+  eval "$(fnm env --shell zsh)"
+fi
 
 # Add kubectl plugins
 export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
@@ -72,9 +79,9 @@ alias wget='curl -LO'
 alias ldd='otool -L'
 alias rsync='\rsync --exclude=.svn --exclude=.git --exclude=RCS'
 
+# Colorization
+[ -s "$(brew --prefix)/etc/grc.zsh" ] && . "$(brew --prefix)/etc/grc.zsh"
+
 # Local stuff - load last so it can override other settings
 [ -f "$HOME/.zshrc_local" ] && . "$HOME/.zshrc_local"
 
-### MANAGED BY RANCHER DESKTOP START (DO NOT EDIT)
-export PATH="/Users/nate.wiger/.rd/bin:$PATH"
-### MANAGED BY RANCHER DESKTOP END (DO NOT EDIT)
