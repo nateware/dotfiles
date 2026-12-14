@@ -73,8 +73,22 @@ export PATH="/opt/homebrew/share/google-cloud-sdk/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
 
 # Aliases
-alias ls='\ls --color -h'
-alias ll='ls -al'
+# Use eza if available
+if [ -x /opt/homebrew/bin/eza ]; then
+  alias ls="eza" # ls
+  alias ll='eza -lbF --' # list, size, type, git
+  alias lla='eza -labF --' # list, size, type, git
+  alias llg='eza -lbF --git' # list, size, type, git
+  alias llm='eza -lbGd --git --sort=modified' # long list, modified date sort
+  alias la='eza -lbhHigUmuSa --time-style=long-iso --git --color-scale' # all list
+  alias lx='eza -lbhHigUmuSa@ --time-style=long-iso --git --color-scale' # all + extended list
+  alias lS='eza -1' # one column, just names
+  alias lt='eza --tree --level=2' # tree
+else
+  alias ls='\ls --color -h'
+  alias ll='ls -l'
+  alias lla='ls -al'
+fi
 alias wget='curl -LO'
 alias ldd='otool -L'
 alias rsync='\rsync --exclude=.svn --exclude=.git --exclude=RCS'
