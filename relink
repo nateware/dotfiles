@@ -1,14 +1,13 @@
-#!/usr/bin/env ruby
+#!/bin/sh
 
-# use ruby to get relative paths
-require 'pathname'
-
-Dir['.[a-z]*'].each do |file|
-  next if file == '.git'
-  path = Pathname.new(Dir.pwd + '/' + file)
-  home = Pathname.new(ENV['HOME'])
-  rel  = path.relative_path_from home
-  link = ENV['HOME'] + '/' + file
-  puts "#{link} -> #{rel}"
-  system "rm -f #{link} && ln -s #{rel} #{link}"
-end
+#
+# Use hardlinks because of containers not resolving symlinks
+#
+for file in .[a-z]*
+do
+  [ "$file" == '.git' ] && continue
+  path="`pwd`/$file"
+  link="$HOME/$file"
+  echo "$link -> $path"
+  rm -f $link && ln $path $link
+done
