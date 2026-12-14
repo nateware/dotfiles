@@ -1,18 +1,29 @@
 [user]
   name = Nate Wiger
-	email = nwiger@gmail.com
+  email = nwiger@gmail.com
+  useConfigOnly = true
+
+# GitLab rules - these override auth etc
+[includeIf "hasconfig:remote.*.url:https://gitlab.com/**"]
+  path = ~/.gitconfig-gitlab
+[includeIf "hasconfig:remote.*.url:git@gitlab.com:**"]
+  path = ~/.gitconfig-gitlab
+
 [alias]
   ci = commit
   co = checkout
   st = status
   up = pull
   pu = push -u origin
+  db = branch -D
+  dbr = push origin --delete
+  rh = reset --hard
   ca = "!f() { git add -A && git commit -m \"$@\"; }; f"
   cap = "!f() { git add -A && git commit -m \"$@\" && git push; }; f"
   cmp = "!f() { git commit -m \"$@\" && git push; }; f"
   rv = checkout --
   br = branch -a
-  hard = reset --hard origin/master
+  hard = reset --hard
   hist = log --since=1.day --relative-date --stat
   mine = log --since=1.day --relative-date --stat --committer=nateware
   undo = reset HEAD --
@@ -24,10 +35,3 @@
   branch = auto
 [push]
   default = current
-[core]
-  excludesfile = /Users/nateware/.gitignore_global
-[credential]
-  helper = 
-  helper = /usr/local/share/gcm-core/git-credential-manager
-[credential "https://dev.azure.com"]
-  useHttpPath = true
