@@ -3,6 +3,7 @@
 
 # You may need to manually set your language environment
 # export LANG=en_US.UTF-8
+set -x
 
 #
 # Keep all our secrets in a separate file so they don't get checked into source control accidentally
@@ -33,6 +34,9 @@ export PS1='%F{cyan}%c%f $(git_prompt_info)%(!.#.$) '
 
 # Load Homebrew early to set paths
 eval $(/opt/homebrew/bin/brew shellenv)
+
+# Ruby version manager
+[ -s $HOME/.rvm/scripts/rvm ] && . $HOME/.rvm/scripts/rvm
 
 # nvm lazy-loading trick - it is SO SLOW to load
 # set USE_NPM_STUBS=1 to enable
@@ -89,12 +93,31 @@ else
   alias ll='ls -l'
   alias lla='ls -al'
 fi
+
+# Old dog, new tricks...
 alias wget='curl -LO'
 alias ldd='otool -L'
 alias rsync='\rsync --exclude=.svn --exclude=.git --exclude=RCS'
 
+# Don't want to install rubydocs - TOO SLOW!
+alias gi='gem install --no-ri --no-rdoc'
+alias bi='bundle install --without=production:staging:assets'
+alias bu='bundle update'
+alias be='bundle exec'
+alias ga='git ci -a -m'
+alias gd='git pu && git push -f dev'
+alias gp='git pu'
+
 # Colorization
 [ -s "$(brew --prefix)/etc/grc.zsh" ] && . "$(brew --prefix)/etc/grc.zsh"
+
+# AWS shortcuts
+[ -f "$HOME/.zshrc_aws" ] && . "$HOME/.zshrc_aws"
+
+# Autocomplete - very slow
+# autoload -U +X bashcompinit && bashcompinit
+# autoload -U +X compinit && compinit
+# autoload -U promptinit && promptinit
 
 # Local stuff - load last so it can override other settings
 [ -f "$HOME/.zshrc_local" ] && . "$HOME/.zshrc_local"
