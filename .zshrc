@@ -3,7 +3,7 @@
 
 # You may need to manually set your language environment
 # export LANG=en_US.UTF-8
-set -x
+# set -x
 
 #
 # Keep all our secrets in a separate file so they don't get checked into source control accidentally
